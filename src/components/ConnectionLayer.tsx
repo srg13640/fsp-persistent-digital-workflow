@@ -36,6 +36,7 @@ interface ConnectionLayerProps {
   relationships: ArchitectureRelationship[];
   selectedNodeId: string;
   emphasizedNodeIds: Set<string>;
+  showAllLabels?: boolean;
 }
 
 function buildPath(
@@ -94,6 +95,7 @@ export function ConnectionLayer({
   relationships,
   selectedNodeId,
   emphasizedNodeIds,
+  showAllLabels = false,
 }: ConnectionLayerProps) {
   if (!width || !height) {
     return null;
@@ -145,10 +147,10 @@ export function ConnectionLayer({
               stroke={style.stroke}
               strokeDasharray={style.dash}
               strokeWidth={active ? style.strokeWidth + 0.8 : style.strokeWidth}
-              opacity={active ? 1 : relationship.style === "support" ? 0.45 : 0.7}
+              opacity={active ? 1 : relationship.style === "support" ? 0.32 : 0.52}
               markerEnd="url(#architecture-arrow)"
             />
-            {relationship.style !== "support" ? (
+            {relationship.style !== "support" && (showAllLabels || active) ? (
               <g transform={`translate(${point.x}, ${point.y})`}>
                 <rect
                   x={-62}
@@ -174,4 +176,3 @@ export function ConnectionLayer({
     </svg>
   );
 }
-

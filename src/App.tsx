@@ -18,9 +18,17 @@ function includesQuery(haystack: string[], query: string) {
   return haystack.some((entry) => entry.toLowerCase().includes(query));
 }
 
+function initialViewMode(): ArchitectureViewMode {
+  if (typeof window !== "undefined" && window.innerWidth < 1024) {
+    return "detail";
+  }
+
+  return "diagram";
+}
+
 export default function App() {
   const [selectedNodeId, setSelectedNodeId] = useState("b1");
-  const [viewMode, setViewMode] = useState<ArchitectureViewMode>("diagram");
+  const [viewMode, setViewMode] = useState<ArchitectureViewMode>(initialViewMode);
   const [query, setQuery] = useState("");
   const [laneFilter, setLaneFilter] = useState<LaneId | "all">("all");
   const [activeTypes, setActiveTypes] = useState<Set<NodeType>>(new Set());
@@ -179,46 +187,46 @@ export default function App() {
           animate={{ opacity: 1, y: 0 }}
           className="paper-panel overflow-hidden"
         >
-          <div className="grid gap-6 px-5 py-6 md:px-7 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] xl:items-start">
-            <div className="space-y-4">
-              <div className="eyebrow">Persistent Workflow Architecture Board</div>
-              <div className="space-y-3">
-                <h1 className="font-display text-4xl tracking-tight text-slate-950 md:text-5xl">
+          <div className="space-y-5 px-5 py-6 md:px-7">
+            <div className="flex flex-col gap-5 xl:flex-row xl:items-end xl:justify-between">
+              <div className="space-y-3 xl:max-w-4xl">
+                <div className="eyebrow">Persistent Workflow Architecture Board</div>
+                <h1 className="font-display text-3xl tracking-tight text-slate-950 md:text-4xl">
                   {architectureBoardData.title}
                 </h1>
-                <p className="max-w-4xl text-base leading-relaxed text-slate-600 md:text-lg">
-                  {architectureBoardData.subtitle}
+                <p className="max-w-4xl text-sm leading-relaxed text-slate-600 md:text-base">
+                  Leadership briefing artifact for a persistent governed workflow. The board is meant
+                  to read as an operating system for repeatable event execution, decision support, and redesign.
                 </p>
               </div>
-              <div className="rounded-[28px] border border-slate-200/80 bg-white/80 p-5">
-                <div className="text-xs font-semibold tracking-[0.18em] uppercase text-slate-500">
-                  Executive framing
-                </div>
-                <p className="mt-3 max-w-4xl text-base leading-relaxed text-slate-800">
-                  {architectureBoardData.executiveFraming}
-                </p>
+
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:w-[500px]">
+                {summaryStats.map((stat) => {
+                  const Icon = stat.icon;
+
+                  return (
+                    <div
+                      key={stat.label}
+                      className="rounded-[22px] border border-slate-200/80 bg-white/80 px-4 py-3 shadow-sm"
+                    >
+                      <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-slate-500">
+                        <Icon className="h-3.5 w-3.5 text-slate-700" />
+                        {stat.label}
+                      </div>
+                      <div className="mt-2 font-display text-xl text-slate-950">{stat.value}</div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
-              {summaryStats.map((stat) => {
-                const Icon = stat.icon;
-
-                return (
-                  <div
-                    key={stat.label}
-                    className="rounded-[24px] border border-slate-200/80 bg-white/80 p-4 shadow-sm"
-                  >
-                    <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] uppercase text-slate-500">
-                      <Icon className="h-4 w-4 text-slate-700" />
-                      {stat.label}
-                    </div>
-                    <div className="mt-3 font-display text-2xl text-slate-950">
-                      {stat.value}
-                    </div>
-                  </div>
-                );
-              })}
+            <div className="rounded-[26px] border border-slate-200/80 bg-white/78 px-4 py-4 md:px-5">
+              <div className="text-xs font-semibold tracking-[0.18em] uppercase text-slate-500">
+                Executive framing
+              </div>
+              <p className="mt-2 max-w-5xl text-sm leading-relaxed text-slate-800 md:text-base">
+                {architectureBoardData.executiveFraming}
+              </p>
             </div>
           </div>
         </motion.header>
@@ -235,10 +243,17 @@ export default function App() {
           onRecenter={() => focusNode("b1")}
           onPrint={() => window.print()}
           matchedCount={matchedNodeIds.size}
+          totalCount={architectureBoardData.nodes.length}
+          hasActiveFilters={hasActiveFilters}
+          onClearFilters={() => {
+            setQuery("");
+            setLaneFilter("all");
+            setActiveTypes(new Set());
+          }}
         />
 
         <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
-          <main className="min-w-0">
+          <main className="order-2 min-w-0 xl:order-1">
             {viewMode === "diagram" ? (
               <ArchitectureBoard
                 selectedNodeId={selectedNodeId}
@@ -262,7 +277,7 @@ export default function App() {
             )}
           </main>
 
-          <aside className="space-y-5 xl:sticky xl:top-6 xl:self-start">
+          <aside className="order-1 space-y-5 xl:order-2 xl:sticky xl:top-6 xl:self-start">
             <NodeDetailPanel
               node={selectedNode}
               onSelectNode={focusNode}

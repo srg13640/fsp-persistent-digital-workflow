@@ -1,5 +1,6 @@
 import { ArrowRight, CircleDot, Link2, MoveRight } from "lucide-react";
-import { architectureBoardData, lanesById, nodesById } from "../data/architecture";
+import { useState } from "react";
+import { lanesById, nodesById, architectureBoardData } from "../data/architecture";
 import type { ArchitectureRelationship, NodeWithLane } from "../types/architecture";
 
 interface NodeDetailPanelProps {
@@ -28,23 +29,41 @@ function RelationshipList({
   relationships,
   orientation,
   onSelectNode,
+  collapsed,
+  onToggle,
 }: {
   title: string;
   relationships: ArchitectureRelationship[];
   orientation: "upstream" | "downstream";
   onSelectNode: (nodeId: string) => void;
+  collapsed?: boolean;
+  onToggle?: () => void;
 }) {
   if (relationships.length === 0) {
     return null;
   }
 
+  const visibleRelationships = collapsed ? relationships.slice(0, 3) : relationships;
+  const hiddenCount = relationships.length - visibleRelationships.length;
+
   return (
     <div className="space-y-3">
-      <div className="text-xs font-semibold tracking-[0.16em] uppercase text-slate-500">
-        {title}
+      <div className="flex items-center justify-between gap-3">
+        <div className="text-xs font-semibold tracking-[0.16em] uppercase text-slate-500">
+          {title}
+        </div>
+        {onToggle && relationships.length > 3 ? (
+          <button
+            onClick={onToggle}
+            className="text-xs font-semibold tracking-[0.14em] uppercase text-slate-500"
+          >
+            {collapsed ? `Show ${hiddenCount} more` : "Show less"}
+          </button>
+        ) : null}
       </div>
+
       <div className="space-y-2">
-        {relationships.map((relationship) => {
+        {visibleRelationships.map((relationship) => {
           const relatedId =
             orientation === "upstream" ? relationship.from : relationship.to;
           const label = relationshipDisplayTitle(relatedId);
@@ -93,6 +112,9 @@ export function NodeDetailPanel({
   onFocusOntology,
   activeRelationshipIds,
 }: NodeDetailPanelProps) {
+  const [showAllDetails, setShowAllDetails] = useState(false);
+  const [showAllUpstream, setShowAllUpstream] = useState(false);
+  const [showAllDownstream, setShowAllDownstream] = useState(false);
   const activeRelationships = architectureBoardData.relationships.filter((relationship) =>
     activeRelationshipIds.has(relationship.id),
   );
@@ -100,6 +122,8 @@ export function NodeDetailPanel({
   const upstream = activeRelationships.filter((relationship) => relationship.to === node.id);
   const downstream = activeRelationships.filter((relationship) => relationship.from === node.id);
   const lane = lanesById[node.laneId];
+  const visibleDetails = showAllDetails ? node.details : node.details.slice(0, 4);
+  const hiddenDetailCount = node.details.length - visibleDetails.length;
 
   return (
     <div className="space-y-5">
@@ -117,14 +141,27 @@ export function NodeDetailPanel({
           <span className="inline-flex rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold tracking-[0.16em] uppercase text-slate-600">
             {node.type}
           </span>
+          <span className="inline-flex rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold tracking-[0.16em] uppercase text-slate-600">
+            {upstream.length} in / {downstream.length} out
+          </span>
         </div>
 
         <div className="mt-5">
-          <div className="text-xs font-semibold tracking-[0.16em] uppercase text-slate-500">
-            Fields / functions
+          <div className="flex items-center justify-between gap-3">
+            <div className="text-xs font-semibold tracking-[0.16em] uppercase text-slate-500">
+              Fields / functions
+            </div>
+            {node.details.length > 4 ? (
+              <button
+                onClick={() => setShowAllDetails((current) => !current)}
+                className="text-xs font-semibold tracking-[0.14em] uppercase text-slate-500"
+              >
+                {showAllDetails ? "Show less" : `Show ${hiddenDetailCount} more`}
+              </button>
+            ) : null}
           </div>
           <ul className="mt-3 space-y-2">
-            {node.details.map((detail) => (
+            {visibleDetails.map((detail) => (
               <li
                 key={detail}
                 className="flex items-start gap-3 rounded-[18px] border border-slate-200 bg-slate-50 px-3 py-3 text-sm text-slate-700"
@@ -148,11 +185,10 @@ export function NodeDetailPanel({
       <section className="paper-panel p-5">
         <div className="eyebrow">Connected Flow</div>
         <h3 className="mt-2 font-display text-xl tracking-tight text-slate-950">
-          How this node participates in the larger architecture
+          Connected context
         </h3>
         <p className="mt-3 text-sm leading-relaxed text-slate-600">
-          Use the connected nodes below to walk the architecture without losing the persistent
-          workflow context.
+          Move through the surrounding flow without losing the selected node.
         </p>
 
         <div className="mt-5 space-y-5">
@@ -161,23 +197,19 @@ export function NodeDetailPanel({
             relationships={upstream}
             orientation="upstream"
             onSelectNode={onSelectNode}
+            collapsed={!showAllUpstream}
+            onToggle={() => setShowAllUpstream((current) => !current)}
           />
           <RelationshipList
             title="Downstream outputs"
             relationships={downstream}
             orientation="downstream"
             onSelectNode={onSelectNode}
+            collapsed={!showAllDownstream}
+            onToggle={() => setShowAllDownstream((current) => !current)}
           />
         </div>
-      </section>
-
-      <section className="paper-panel p-5">
-        <div className="eyebrow">Executive Framing</div>
-        <p className="mt-3 text-sm leading-relaxed text-slate-700">
-          {architectureBoardData.executiveFraming}
-        </p>
       </section>
     </div>
   );
 }
-

@@ -100,7 +100,7 @@ function nodeCardClass(state: "selected" | "focused" | "default" | "muted") {
   }
 
   if (state === "muted") {
-    return "border-slate-200/60 bg-white/60 opacity-45";
+    return "border-slate-200/60 bg-white/60 opacity-40";
   }
 
   return "border-slate-200 bg-white/88";
@@ -146,7 +146,7 @@ function NodeCard({
       whileHover={{ y: state === "muted" ? 0 : -2 }}
       whileTap={{ scale: 0.995 }}
       onClick={() => onSelectNode(node.id)}
-      className={`group relative z-20 flex min-h-[132px] flex-col rounded-[24px] border p-4 text-left transition duration-200 ${nodeCardClass(
+      className={`group relative z-20 flex min-h-[116px] flex-col rounded-[22px] border p-3.5 text-left transition duration-200 ${nodeCardClass(
         state,
       )} ${node.emphasis === "gate" ? "ring-2 ring-slate-900/10" : ""} ${
         node.emphasis === "core" ? "ring-2 ring-cyan-500/15" : ""
@@ -159,24 +159,17 @@ function NodeCard({
           ◆
         </span>
       ) : null}
-      <div className="flex items-start justify-between gap-3">
-        <div className="space-y-2">
-          <span
-            className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-[0.18em] uppercase ${
-              badgeClasses[node.type]
-            }`}
-          >
-            {node.type}
-          </span>
-          <div className="font-display text-base leading-tight text-slate-950">
-            {node.title}
-          </div>
-        </div>
+      <div className="space-y-2">
+        <span
+          className={`inline-flex rounded-full px-2.5 py-1 text-[10px] font-semibold tracking-[0.18em] uppercase ${
+            badgeClasses[node.type]
+          }`}
+        >
+          {node.type}
+        </span>
+        <div className="font-display text-[15px] leading-tight text-slate-950">{node.title}</div>
       </div>
-      <p className="mt-3 text-sm leading-relaxed text-slate-600">{node.summary}</p>
-      <div className="mt-auto pt-3 text-[11px] font-medium tracking-[0.16em] uppercase text-slate-500">
-        {node.details.length} fields / functions
-      </div>
+      <p className="mt-2 text-sm leading-relaxed text-slate-600 clamp-2">{node.summary}</p>
     </motion.button>
   );
 }
@@ -197,9 +190,9 @@ function AnchorCard({
     <div
       ref={registerRef(anchor.id)}
       style={style}
-      className="relative z-20 rounded-[22px] border border-dashed border-slate-400/60 bg-white/70 px-4 py-3"
+      className="relative z-20 rounded-[20px] border border-dashed border-slate-400/60 bg-white/64 px-4 py-3"
     >
-      <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] uppercase text-slate-500">
+      <div className="flex items-center gap-2 text-[10px] font-semibold tracking-[0.18em] uppercase text-slate-500">
         <Sparkles className="h-3.5 w-3.5" />
         Support Surface
       </div>
@@ -361,44 +354,44 @@ export function ArchitectureBoard({
 
   return (
     <div className="paper-panel overflow-hidden">
-      <div className="flex flex-col gap-5 border-b border-slate-200/80 px-5 py-5 md:px-6">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-          <div className="max-w-4xl space-y-2">
-            <div className="eyebrow">Architecture Diagram View</div>
-            <h2 className="font-display text-2xl tracking-tight text-slate-950">
-              Persistent workflow board with visible operational, feedback, and governance flows
-            </h2>
+      <div className="flex flex-col gap-3 border-b border-slate-200/80 px-5 py-4 md:px-6">
+        <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+          <div className="space-y-1">
+            <div className="eyebrow">Diagram View</div>
             <p className="text-sm leading-relaxed text-slate-600 md:text-[15px]">
-              The ontology lane is the system of record. Operational flow moves left-to-right,
-              AAR feedback loops back to event configuration, and governance agents tune the
-              persistent workflow between iterations.
+              Operational flow moves left to right. The ontology backbone stays central, the AAR lane
+              closes the redesign loop, and governance sits alongside execution instead of hiding inside it.
             </p>
           </div>
-          <div className="rounded-[22px] border border-slate-200 bg-white/80 p-4 text-sm text-slate-600">
-            <div className="font-semibold text-slate-900">Board cues</div>
-            <div className="mt-2 space-y-2">
-              <div>Solid teal lines: operational workflow</div>
-              <div>Dashed orange lines: AAR redesign loop</div>
-              <div>Dashed slate lines: governance + agent optimization</div>
+          <div className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
+            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1.5">
+              <Focus className="h-4 w-4 text-cyan-700" />
+              Backbone
+            </div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5">
+              AAR loop
+            </div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5">
+              Governance gates
             </div>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600">
+        <div className="flex flex-wrap items-center gap-3 text-xs font-medium tracking-[0.14em] uppercase text-slate-500">
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1.5">
             <Focus className="h-4 w-4 text-cyan-700" />
-            Ontology backbone is the center of gravity
-          </div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5">
-            Closed-loop redesign is explicit
+            Select a node to label its local flows
           </div>
           <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5">
-            Governance gates are separated from execution flow
+            Unselected lines stay visible but quieter
           </div>
         </div>
       </div>
 
       <div className="overflow-auto px-3 py-3 md:px-4 md:py-4">
-        <div ref={contentRef} className="board-surface relative min-w-[1240px] space-y-4 rounded-[28px] p-4">
+        <div
+          ref={contentRef}
+          className="board-surface relative min-w-[940px] space-y-4 rounded-[28px] p-3 md:min-w-[1240px] md:p-4"
+        >
           <ConnectionLayer
             width={dimensions.width}
             height={dimensions.height}
@@ -423,7 +416,7 @@ export function ArchitectureBoard({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.03, duration: 0.28 }}
-                className={`grid grid-cols-[250px_minmax(0,1fr)] gap-4 rounded-[28px] border p-4 ${
+                className={`grid grid-cols-1 gap-4 rounded-[28px] border p-4 lg:grid-cols-[220px_minmax(0,1fr)] ${
                   laneSurfaceClasses[lane.theme]
                 } ${lane.id === "backbone" ? "shadow-[0_18px_50px_rgba(8,145,178,0.12)]" : ""} ${laneOpacity(
                   lane.id,
@@ -434,7 +427,7 @@ export function ArchitectureBoard({
                   hasActiveFilters,
                 )}`}
               >
-                <div className="rounded-[24px] border border-white/70 bg-white/80 p-4">
+                <div className="rounded-[22px] border border-white/70 bg-white/80 p-3.5">
                   <div className="flex items-start gap-3">
                     <div className="rounded-2xl border border-slate-200/80 bg-white p-2.5 shadow-sm">
                       <Icon className="h-5 w-5 text-slate-800" />
@@ -450,25 +443,23 @@ export function ArchitectureBoard({
                     {lane.description}
                   </p>
                   {lane.id === "backbone" ? (
-                    <div className="mt-4 rounded-[20px] border border-cyan-200 bg-cyan-50 p-3 text-sm text-cyan-950">
-                      Reusable enterprise products persist here across event iterations.
+                    <div className="mt-4 rounded-[18px] border border-cyan-200 bg-cyan-50 p-3 text-sm text-cyan-950">
+                      Persistent enterprise products live here.
                     </div>
                   ) : null}
                   {lane.id === "aar" ? (
-                    <div className="mt-4 rounded-[20px] border border-orange-200 bg-orange-50 p-3 text-sm text-orange-950">
-                      This lane explicitly drives redesign requirements back into the next event.
+                    <div className="mt-4 rounded-[18px] border border-orange-200 bg-orange-50 p-3 text-sm text-orange-950">
+                      This lane feeds redesign back into the next event.
                     </div>
                   ) : null}
                   {lane.id === "governance" ? (
-                    <div className="mt-4 rounded-[20px] border border-slate-300 bg-slate-100 p-3 text-sm text-slate-800">
-                      Boards govern the model; agents optimize the workflow between iterations.
+                    <div className="mt-4 rounded-[18px] border border-slate-300 bg-slate-100 p-3 text-sm text-slate-800">
+                      Boards govern; agents optimize between iterations.
                     </div>
                   ) : null}
                 </div>
 
-                <div
-                  className="relative z-20 grid auto-rows-[minmax(84px,auto)] grid-cols-16 gap-3 rounded-[24px] border border-white/70 bg-white/52 p-3"
-                >
+                <div className="relative z-20 grid auto-rows-[minmax(84px,auto)] grid-cols-16 gap-3 rounded-[24px] border border-white/70 bg-white/52 p-3">
                   {laneNodes.map((node) => (
                     <NodeCard
                       key={node.id}

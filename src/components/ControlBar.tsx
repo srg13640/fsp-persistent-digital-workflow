@@ -1,5 +1,5 @@
-import { Grid3X3, ListFilter, Printer, Search } from "lucide-react";
-import { startTransition } from "react";
+import { Filter, Grid3X3, ListFilter, Printer, Search, X } from "lucide-react";
+import { startTransition, useState } from "react";
 import { architectureBoardData, nodeTypes } from "../data/architecture";
 import type { ArchitectureViewMode, LaneId, NodeType } from "../types/architecture";
 
@@ -15,6 +15,9 @@ interface ControlBarProps {
   onRecenter: () => void;
   onPrint: () => void;
   matchedCount: number;
+  totalCount: number;
+  hasActiveFilters: boolean;
+  onClearFilters: () => void;
 }
 
 const typeChipClasses: Record<NodeType, string> = {
@@ -46,25 +49,38 @@ export function ControlBar({
   onRecenter,
   onPrint,
   matchedCount,
+  totalCount,
+  hasActiveFilters,
+  onClearFilters,
 }: ControlBarProps) {
+  const [showTypeFilters, setShowTypeFilters] = useState(false);
+  const typeFiltersVisible = showTypeFilters || activeTypes.size > 0;
+
   return (
-    <div className="paper-panel p-5 md:p-6">
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
-          <div className="max-w-3xl">
-            <div className="eyebrow">Filters + Navigation</div>
-            <h2 className="mt-2 font-display text-2xl tracking-tight text-slate-950">
-              Focus the architecture without losing the full system context
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 md:text-[15px]">
-              Search by node purpose, filter by lane or node type, switch between the diagram and
-              briefing detail views, or recenter directly on the ontology core.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
+    <div className="paper-panel p-4 md:p-5">
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+          <label className="flex w-full max-w-2xl flex-col gap-2">
+            <span className="text-xs font-semibold tracking-[0.16em] uppercase text-slate-500">
+              Search architecture
+            </span>
+            <span className="relative">
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <input
+                value={query}
+                onChange={(event) =>
+                  startTransition(() => onQueryChange(event.target.value))
+                }
+                placeholder="Search nodes, products, decision triggers, governance..."
+                className="h-12 w-full rounded-[18px] border border-slate-200 bg-white pl-11 pr-4 text-sm text-slate-800 outline-none transition focus:border-slate-400"
+              />
+            </span>
+          </label>
+
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => onViewModeChange("diagram")}
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
+              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition ${
                 viewMode === "diagram"
                   ? "border-slate-900 bg-slate-900 text-white"
                   : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
@@ -75,7 +91,7 @@ export function ControlBar({
             </button>
             <button
               onClick={() => onViewModeChange("detail")}
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition ${
+              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition ${
                 viewMode === "detail"
                   ? "border-slate-900 bg-slate-900 text-white"
                   : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
@@ -86,81 +102,84 @@ export function ControlBar({
             </button>
             <button
               onClick={onRecenter}
-              className="inline-flex items-center gap-2 rounded-full border border-cyan-300 bg-cyan-50 px-4 py-2 text-sm font-medium text-cyan-900 transition hover:border-cyan-400"
+              className="inline-flex items-center gap-2 rounded-full border border-cyan-300 bg-cyan-50 px-3.5 py-2 text-sm font-medium text-cyan-900 transition hover:border-cyan-400"
             >
               Recenter on ontology core
             </button>
             <button
               onClick={onPrint}
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300"
             >
               <Printer className="h-4 w-4" />
               Print brief
             </button>
+            {hasActiveFilters ? (
+              <button
+                onClick={onClearFilters}
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-400"
+              >
+                <X className="h-4 w-4" />
+                Clear filters
+              </button>
+            ) : null}
           </div>
         </div>
 
-        <div className="grid gap-5 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-          <div className="space-y-5">
-            <label className="flex flex-col gap-2">
-              <span className="text-xs font-semibold tracking-[0.16em] uppercase text-slate-500">
-                Search architecture
-              </span>
-              <span className="relative">
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  value={query}
-                  onChange={(event) =>
-                    startTransition(() => onQueryChange(event.target.value))
-                  }
-                  placeholder="Search nodes, details, decision triggers, apps, governance..."
-                  className="h-12 w-full rounded-[18px] border border-slate-200 bg-white pl-11 pr-4 text-sm text-slate-800 outline-none transition focus:border-slate-400"
-                />
-              </span>
-            </label>
-
-            <div className="space-y-3">
-              <div className="text-xs font-semibold tracking-[0.16em] uppercase text-slate-500">
-                Lane focus
-              </div>
-              <div className="flex flex-wrap gap-2">
+        <div className="flex flex-col gap-3 rounded-[24px] border border-slate-200/80 bg-white/55 p-3">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap gap-2">
+              <button
+                onClick={() => onLaneFilterChange("all")}
+                className={`rounded-full border px-3.5 py-2 text-sm font-medium transition ${
+                  laneFilter === "all"
+                    ? "border-slate-900 bg-slate-900 text-white"
+                    : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                }`}
+              >
+                All lanes
+              </button>
+              {architectureBoardData.lanes.map((lane) => (
                 <button
-                  onClick={() => onLaneFilterChange("all")}
+                  key={lane.id}
+                  onClick={() => onLaneFilterChange(lane.id)}
                   className={`rounded-full border px-3.5 py-2 text-sm font-medium transition ${
-                    laneFilter === "all"
+                    laneFilter === lane.id
                       ? "border-slate-900 bg-slate-900 text-white"
                       : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
                   }`}
                 >
-                  All lanes
+                  {lane.shortTitle}
                 </button>
-                {architectureBoardData.lanes.map((lane) => (
-                  <button
-                    key={lane.id}
-                    onClick={() => onLaneFilterChange(lane.id)}
-                    className={`rounded-full border px-3.5 py-2 text-sm font-medium transition ${
-                      laneFilter === lane.id
-                        ? "border-slate-900 bg-slate-900 text-white"
-                        : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
-                    }`}
-                  >
-                    {lane.shortTitle}
-                  </button>
-                ))}
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                onClick={() => setShowTypeFilters((current) => !current)}
+                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-medium transition ${
+                  typeFiltersVisible
+                    ? "border-slate-900 bg-slate-900 text-white"
+                    : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                }`}
+                aria-pressed={typeFiltersVisible}
+              >
+                <Filter className="h-4 w-4" />
+                Node types
+              </button>
+              <div className="text-xs font-medium text-slate-500">
+                {hasActiveFilters
+                  ? `${matchedCount} of ${totalCount} nodes in focus`
+                  : `All ${totalCount} nodes visible`}
               </div>
             </div>
           </div>
 
-          <div className="space-y-3">
-            <div className="flex items-center justify-between gap-3">
-              <div className="text-xs font-semibold tracking-[0.16em] uppercase text-slate-500">
-                Node type filters
-              </div>
-              <div className="text-xs font-medium text-slate-500">
-                {matchedCount} focused nodes
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-2">
+          <div className="rounded-[18px] border border-slate-200/80 bg-white/70 px-3 py-2 text-xs text-slate-600 lg:hidden">
+            Detail view is the default on phones. Switch to diagram view when you want the full board.
+          </div>
+
+          {typeFiltersVisible ? (
+            <div className="flex flex-wrap gap-2 border-t border-slate-200/80 pt-3">
               {nodeTypes.map((type) => {
                 const active = activeTypes.has(type);
 
@@ -180,10 +199,9 @@ export function ControlBar({
                 );
               })}
             </div>
-          </div>
+          ) : null}
         </div>
       </div>
     </div>
   );
 }
-

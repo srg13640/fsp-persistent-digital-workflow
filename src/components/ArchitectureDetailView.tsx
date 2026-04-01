@@ -56,14 +56,10 @@ export function ArchitectureDetailView({
 
   return (
     <div className="paper-panel overflow-hidden">
-      <div className="border-b border-slate-200/80 px-5 py-5 md:px-6">
+      <div className="border-b border-slate-200/80 px-5 py-4 md:px-6">
         <div className="eyebrow">Architecture Detail View</div>
-        <h2 className="mt-2 font-display text-2xl tracking-tight text-slate-950">
-          Lane-by-lane breakdown for briefs, workshops, and architecture reviews
-        </h2>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 md:text-[15px]">
-          This view compresses the architecture into a readable inventory by lane while preserving
-          summaries and field-level details for each node.
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 md:text-[15px]">
+          Compact lane-by-lane inventory for workshops, reviews, and briefing prep.
         </p>
       </div>
 
@@ -139,7 +135,7 @@ export function ArchitectureDetailView({
                     </div>
                     <p className="mt-3 text-sm leading-relaxed text-slate-600">{node.summary}</p>
                     <ul className="mt-4 space-y-2 text-sm text-slate-700">
-                      {node.details.map((detail) => (
+                      {node.details.slice(0, 4).map((detail) => (
                         <li
                           key={detail}
                           className="rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2"
@@ -147,6 +143,11 @@ export function ArchitectureDetailView({
                           {detail}
                         </li>
                       ))}
+                      {node.details.length > 4 ? (
+                        <li className="rounded-2xl border border-dashed border-slate-300 bg-white px-3 py-2 text-xs font-semibold tracking-[0.14em] uppercase text-slate-500">
+                          + {node.details.length - 4} more in selected node panel
+                        </li>
+                      ) : null}
                     </ul>
                   </button>
                 ))}
