@@ -1,0 +1,592 @@
+{
+  "schemaVersion": "1.0",
+  "exportType": "architecture-board",
+  "target": "Palantir Solution Designer",
+  "title": "FSP Persistent Digital Workflow",
+  "subtitle": "Solution design board for a persistent governed digital workflow",
+  "executiveFraming": "FCC’s Future Studies Program should operate as a persistent governed digital workflow in which scenario inputs, simulation outputs, staff actions, GO decisions, and lessons learned persist as reusable enterprise products across event iterations.",
+  "notes": [
+    "This is a neutral JSON export of the current architecture board, not a verified native Solution Designer import schema.",
+    "Lane ids, node ids, placements, summaries, details, anchors, and relationships are preserved so the board can be rebuilt or remapped."
+  ],
+  "lanes": [
+    {
+      "id": "scenario",
+      "title": "1. Scenario + Event Inputs",
+      "shortTitle": "Scenario Inputs",
+      "description": "Frames the event, assumptions, and inject cadence that drive the rest of the workflow.",
+      "icon": "clipboard-list",
+      "theme": "amber"
+    },
+    {
+      "id": "backbone",
+      "title": "2. Enterprise Data Backbone (Ontology)",
+      "shortTitle": "Enterprise Backbone",
+      "description": "Persistent ontology and reusable enterprise products that hold the workflow together.",
+      "icon": "database",
+      "theme": "cyan",
+      "emphasis": "core"
+    },
+    {
+      "id": "simulation",
+      "title": "3. Simulation + Analytics",
+      "shortTitle": "Simulation + Analytics",
+      "description": "Turns injects into analytical evidence and translatable decision support products.",
+      "icon": "bar-chart-3",
+      "theme": "indigo"
+    },
+    {
+      "id": "workflow",
+      "title": "4. Staff Workflow + Battle Rhythm",
+      "shortTitle": "Staff Workflow",
+      "description": "Operational battle rhythm where staff turns products into action.",
+      "icon": "workflow",
+      "theme": "emerald"
+    },
+    {
+      "id": "decision",
+      "title": "5. GO Decision Support",
+      "shortTitle": "GO Decision Support",
+      "description": "Presents choices to leadership and captures authoritative decisions.",
+      "icon": "users",
+      "theme": "rose"
+    },
+    {
+      "id": "aar",
+      "title": "6. AAR + Lessons Learned",
+      "shortTitle": "AAR + Lessons Learned",
+      "description": "Closes the loop from observation to redesign requirements for the next event.",
+      "icon": "rotate-ccw",
+      "theme": "orange",
+      "emphasis": "loop"
+    },
+    {
+      "id": "governance",
+      "title": "7. Governance + Agent Optimization",
+      "shortTitle": "Governance + Agents",
+      "description": "Applies governance boards, digital readiness gates, and optimization agents.",
+      "icon": "shield-check",
+      "theme": "slate",
+      "emphasis": "governance"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a1",
+      "laneId": "scenario",
+      "title": "Scenario Assumptions",
+      "type": "Input",
+      "summary": "Defines the theater assumptions, threat model, force package, and event objectives that seed the workflow.",
+      "details": [
+        "Theater assumptions",
+        "Threat model",
+        "Force package",
+        "SRF data",
+        "Venue and network constraints",
+        "Experiment objectives"
+      ],
+      "aliases": ["Assumptions"],
+      "placement": { "column": 1, "row": 1, "span": 4 }
+    },
+    {
+      "id": "a3",
+      "laneId": "scenario",
+      "title": "Inject Management",
+      "type": "Input",
+      "summary": "Introduces daily injects, scenario changes, leader guidance, and red cell actions into the event.",
+      "details": [
+        "Daily injects",
+        "Scenario changes",
+        "Leader guidance",
+        "Red cell actions"
+      ],
+      "aliases": ["Injects", "Event + Scenario Inject"],
+      "placement": { "column": 6, "row": 1, "span": 4 }
+    },
+    {
+      "id": "a2",
+      "laneId": "scenario",
+      "title": "Event Master Configuration",
+      "type": "Control",
+      "summary": "Defines the current event iteration, battle rhythm, participants, tools, and data standards.",
+      "details": [
+        "Event iteration",
+        "Battle rhythm schedule",
+        "Participating orgs",
+        "Tool approvals",
+        "Data standards"
+      ],
+      "aliases": ["Event configuration", "Master configuration"],
+      "placement": { "column": 11, "row": 1, "span": 5 }
+    },
+    {
+      "id": "b1",
+      "laneId": "backbone",
+      "title": "Event",
+      "type": "Ontology",
+      "summary": "Persistent event object that anchors the iteration, venue, classification, and workflow version.",
+      "details": [
+        "event_id",
+        "iteration",
+        "start_date",
+        "venue",
+        "classification",
+        "lead_org",
+        "workflow_version"
+      ],
+      "aliases": ["Enterprise Data Backbone"],
+      "emphasis": "core",
+      "placement": { "column": 1, "row": 1, "span": 2 }
+    },
+    {
+      "id": "b2",
+      "laneId": "backbone",
+      "title": "Scenario Inject",
+      "type": "Ontology",
+      "summary": "Stores inject timing, affected workflow areas, urgency, and links into simulation activity.",
+      "details": [
+        "inject_id",
+        "inject_time",
+        "affected_workflow_area",
+        "linked_sim_run",
+        "urgency"
+      ],
+      "placement": { "column": 3, "row": 1, "span": 2 }
+    },
+    {
+      "id": "b3",
+      "laneId": "backbone",
+      "title": "Staff Section",
+      "type": "Ontology",
+      "summary": "Tracks the staff sections and role players that participate in the battle rhythm.",
+      "details": [
+        "G2 / G3 / G5",
+        "Sustainment",
+        "Protection",
+        "Fires",
+        "FCC planners",
+        "Role players"
+      ],
+      "placement": { "column": 5, "row": 1, "span": 2 }
+    },
+    {
+      "id": "b5",
+      "laneId": "backbone",
+      "title": "Simulation Run",
+      "type": "Ontology",
+      "summary": "Captures run identifiers, assumptions, outcome metrics, and confidence for each simulation pass.",
+      "details": [
+        "Run ID",
+        "Force delta",
+        "Outcome metrics",
+        "Assumptions",
+        "Confidence"
+      ],
+      "placement": { "column": 7, "row": 1, "span": 2 }
+    },
+    {
+      "id": "b6",
+      "laneId": "backbone",
+      "title": "GO Update Product",
+      "type": "Ontology",
+      "summary": "Persistent decision product that packages confidence, recommendation, and update references for leadership.",
+      "details": [
+        "Update number",
+        "Decision required",
+        "Slide reference",
+        "Confidence",
+        "Recommendation"
+      ],
+      "placement": { "column": 9, "row": 1, "span": 2 }
+    },
+    {
+      "id": "b4",
+      "laneId": "backbone",
+      "title": "Task",
+      "type": "Ontology",
+      "summary": "Stores suspense, owners, dependencies, linked briefs, and task status after decisions are made.",
+      "details": ["Suspense", "Owner", "Dependency", "Linked brief", "Status"],
+      "aliases": ["Tasking"],
+      "placement": { "column": 11, "row": 1, "span": 2 }
+    },
+    {
+      "id": "b7",
+      "laneId": "backbone",
+      "title": "AAR Issue",
+      "type": "Ontology",
+      "summary": "Persistent lessons-learned object that captures issue statements, owners, root causes, and recurrence.",
+      "details": [
+        "Issue",
+        "Discussion",
+        "Recommendation",
+        "Owner",
+        "Root cause",
+        "Trend recurrence"
+      ],
+      "placement": { "column": 13, "row": 1, "span": 2 }
+    },
+    {
+      "id": "b8",
+      "laneId": "backbone",
+      "title": "Corrective Action",
+      "type": "Ontology",
+      "summary": "Connects AAR issues to due dates, next-event links, and candidate automation actions.",
+      "details": [
+        "Assigned office",
+        "Due date",
+        "Linked next event",
+        "Automation candidate"
+      ],
+      "placement": { "column": 15, "row": 1, "span": 2 }
+    },
+    {
+      "id": "c1",
+      "laneId": "simulation",
+      "title": "TWG / Simulation Engine",
+      "type": "Analytics",
+      "summary": "Generates force outcomes, attrition, movement, sustainment, and timeline effects from injects.",
+      "details": [
+        "Force outcomes",
+        "Attrition",
+        "Movement",
+        "Sustainment",
+        "Timeline effects"
+      ],
+      "aliases": ["Simulation Engine"],
+      "placement": { "column": 5, "row": 1, "span": 4 }
+    },
+    {
+      "id": "c3",
+      "laneId": "simulation",
+      "title": "Analytics + Vantage/AIDP Pipeline",
+      "type": "Pipeline",
+      "summary": "Applies transforms, schema validation, duplicate detection, and conflict resolution to analytic products.",
+      "details": [
+        "Transforms",
+        "Schema validation",
+        "Duplicate detection",
+        "Conflict resolution",
+        "Trend scoring"
+      ],
+      "placement": { "column": 9, "row": 1, "span": 3 }
+    },
+    {
+      "id": "c2",
+      "laneId": "simulation",
+      "title": "Translation Logic Layer",
+      "type": "Transform",
+      "summary": "Converts model variables into commander-ready charts, narratives, and decision triggers.",
+      "details": [
+        "Convert simulation variables into commander charts",
+        "Generate risk visuals",
+        "Create trend narratives",
+        "Set decision triggers"
+      ],
+      "placement": { "column": 12, "row": 1, "span": 5 }
+    },
+    {
+      "id": "d1",
+      "laneId": "workflow",
+      "title": "Morning Update",
+      "type": "Workflow",
+      "summary": "Starts the day with overnight injects, task rollover, unresolved issues, and the required app surface.",
+      "details": [
+        "Overnight injects",
+        "Task rollover",
+        "Unresolved issues",
+        "Required apps: inject dashboard, suspense board"
+      ],
+      "placement": { "column": 5, "row": 1, "span": 3 }
+    },
+    {
+      "id": "d2",
+      "laneId": "workflow",
+      "title": "Working Group Sync",
+      "type": "Workflow",
+      "summary": "Aligns planners, sim managers, staff leads, and role players around the current event picture.",
+      "details": [
+        "Planners",
+        "Sim managers",
+        "Staff leads",
+        "Role players",
+        "Required apps: task tracker, workflow monitor"
+      ],
+      "placement": { "column": 8, "row": 1, "span": 3 }
+    },
+    {
+      "id": "d3",
+      "laneId": "workflow",
+      "title": "Midday Decision Review",
+      "type": "Workflow",
+      "summary": "Compares branches, updates risks, and prepares leadership decision support in the middle of the day.",
+      "details": [
+        "Compare branches",
+        "Evaluate force changes",
+        "Update risks",
+        "Required apps: decision queue, metrics dashboard"
+      ],
+      "placement": { "column": 11, "row": 1, "span": 3 }
+    },
+    {
+      "id": "d4",
+      "laneId": "workflow",
+      "title": "Evening Product Finalization",
+      "type": "Workflow",
+      "summary": "Finalizes the GO deck, unresolved tasks, and the next inject package before the cycle resets.",
+      "details": [
+        "GO deck",
+        "Unresolved tasks",
+        "Next inject prep",
+        "Required apps: briefing product manager"
+      ],
+      "placement": { "column": 14, "row": 1, "span": 3 }
+    },
+    {
+      "id": "e3",
+      "laneId": "decision",
+      "title": "Decision Trigger Rules",
+      "type": "Rules",
+      "summary": "Defines the thresholds that determine when leadership decisions are required.",
+      "details": [
+        "Force loss threshold exceeded",
+        "Sustainment failure",
+        "Network denied",
+        "Timeline slip"
+      ],
+      "placement": { "column": 9, "row": 1, "span": 3 }
+    },
+    {
+      "id": "e1",
+      "laneId": "decision",
+      "title": "GO Dashboard",
+      "type": "Dashboard",
+      "summary": "Presents force disposition, simulation deltas, unresolved risks, and top friction points to leadership.",
+      "details": [
+        "Force disposition",
+        "Simulation deltas",
+        "Unresolved risks",
+        "Decision queue",
+        "Top friction points"
+      ],
+      "placement": { "column": 12, "row": 1, "span": 3 }
+    },
+    {
+      "id": "e2",
+      "laneId": "decision",
+      "title": "Decision Capture Node",
+      "type": "Decision",
+      "summary": "Captures authority, chosen COA, changed assumptions, and follow-on tasks after the GO decision.",
+      "details": [
+        "Authority",
+        "Chosen COA",
+        "Changed assumptions",
+        "Follow-on tasks"
+      ],
+      "aliases": ["GO Decision Capture"],
+      "placement": { "column": 15, "row": 1, "span": 2 }
+    },
+    {
+      "id": "f1",
+      "laneId": "aar",
+      "title": "Observation Intake",
+      "type": "Feedback",
+      "summary": "Collects surveys, planner notes, role player input, and GO friction notes after execution.",
+      "details": [
+        "Survey",
+        "Free text",
+        "Planner notes",
+        "Role player feedback",
+        "GO friction notes"
+      ],
+      "placement": { "column": 11, "row": 1, "span": 2 }
+    },
+    {
+      "id": "f2",
+      "laneId": "aar",
+      "title": "Root Cause Tagging",
+      "type": "Feedback",
+      "summary": "Tags issues across workflow, data, governance, simulation, battle rhythm, and ownership gaps.",
+      "details": [
+        "Workflow",
+        "Data",
+        "Governance",
+        "Simulation",
+        "Battle rhythm",
+        "Tool duplication",
+        "Ownership gap"
+      ],
+      "placement": { "column": 13, "row": 1, "span": 2 }
+    },
+    {
+      "id": "f3",
+      "laneId": "aar",
+      "title": "Trend Analysis",
+      "type": "Feedback",
+      "summary": "Surfaces recurring issues, unresolved duration, manpower burden, and decision delay impact.",
+      "details": [
+        "Recurrence across events",
+        "Unresolved duration",
+        "Manpower burden",
+        "Decision delay impact"
+      ],
+      "placement": { "column": 15, "row": 1, "span": 2 }
+    },
+    {
+      "id": "f4",
+      "laneId": "aar",
+      "title": "Next Iteration Design Requirements",
+      "type": "Feedback",
+      "summary": "Turns trend evidence into redesign requirements, workflow updates, and the next-event checklist.",
+      "details": [
+        "Feed redesign back to event configuration",
+        "Generate next-event checklist",
+        "Drive workflow updates"
+      ],
+      "aliases": ["Next Event Checklist"],
+      "placement": { "column": 12, "row": 2, "span": 5 }
+    },
+    {
+      "id": "g1",
+      "laneId": "governance",
+      "title": "Data Authority Board",
+      "type": "Governance",
+      "summary": "Owns schema control, source authority, and conflict adjudication for the persistent data model.",
+      "details": ["Schema control", "Source authority", "Conflict adjudication"],
+      "placement": { "column": 1, "row": 1, "span": 4 }
+    },
+    {
+      "id": "g2",
+      "laneId": "governance",
+      "title": "Tool Rationalization Board",
+      "type": "Governance",
+      "summary": "Reviews duplicate capability, sponsor overlap, and integration compliance across the tooling stack.",
+      "details": [
+        "Duplicate capability review",
+        "Sponsor overlap",
+        "Integration compliance"
+      ],
+      "placement": { "column": 5, "row": 1, "span": 4 }
+    },
+    {
+      "id": "g3",
+      "laneId": "governance",
+      "title": "Digital Readiness Review",
+      "type": "Gate",
+      "summary": "Checks whether the workflow, apps, tasks, dashboards, and translation layer are ready for execution.",
+      "details": [
+        "Workflow defined",
+        "Apps mapped",
+        "Tasks assigned",
+        "Dashboards tested",
+        "Translation layer verified"
+      ],
+      "aliases": ["Governance Gate"],
+      "emphasis": "gate",
+      "placement": { "column": 9, "row": 1, "span": 4 }
+    },
+    {
+      "id": "g5",
+      "laneId": "governance",
+      "title": "Ontology Update Agent",
+      "type": "Agent",
+      "summary": "Suggests new object types, field normalization, and schema evolution for the backbone.",
+      "details": [
+        "Suggest new object types",
+        "Normalize fields",
+        "Recommend schema evolution"
+      ],
+      "placement": { "column": 1, "row": 2, "span": 4 }
+    },
+    {
+      "id": "g4",
+      "laneId": "governance",
+      "title": "Workflow Bottleneck Agent",
+      "type": "Agent",
+      "summary": "Finds repeated manual translations, suspense misses, and duplicated work across the battle rhythm.",
+      "details": [
+        "Find repeated manual translations",
+        "Detect recurring suspense misses",
+        "Identify duplicated work"
+      ],
+      "placement": { "column": 5, "row": 2, "span": 4 }
+    },
+    {
+      "id": "g6",
+      "laneId": "governance",
+      "title": "Redesign Recommendation Agent",
+      "type": "Agent",
+      "summary": "Generates next-event checklists, carries forward unresolved risk, and suggests automation candidates.",
+      "details": [
+        "Generate pre-event checklist",
+        "Carry unresolved risk forward",
+        "Suggest automation candidates",
+        "Recommend dashboard enhancements"
+      ],
+      "placement": { "column": 13, "row": 2, "span": 4 }
+    }
+  ],
+  "anchors": [
+    {
+      "id": "anchor-backbone",
+      "laneId": "backbone",
+      "title": "Enterprise Data Backbone",
+      "description": "Persistent schema and reusable enterprise products that all workflow components write into and read from.",
+      "placement": { "column": 7, "row": 2, "span": 4 }
+    },
+    {
+      "id": "anchor-workflow-apps",
+      "laneId": "workflow",
+      "title": "Battle Rhythm Apps",
+      "description": "The shared app surface used across updates, syncs, reviews, and product finalization.",
+      "placement": { "column": 12, "row": 2, "span": 5 }
+    },
+    {
+      "id": "anchor-next-event",
+      "laneId": "scenario",
+      "title": "Next Event Checklist",
+      "description": "Concrete prep checklist and redesign package carried into the next event iteration.",
+      "placement": { "column": 12, "row": 2, "span": 4 }
+    }
+  ],
+  "relationships": [
+    { "id": "r1", "from": "a1", "to": "b1", "label": "sets event context", "style": "primary" },
+    { "id": "r2", "from": "a1", "to": "b2", "label": "frames inject logic", "style": "primary" },
+    { "id": "r3", "from": "a3", "to": "c1", "label": "injects drive simulation", "style": "primary" },
+    { "id": "r4", "from": "c1", "to": "b5", "label": "writes simulation run", "style": "primary" },
+    { "id": "r5", "from": "b5", "to": "c2", "label": "requires translation", "style": "primary" },
+    { "id": "r6", "from": "c2", "to": "b6", "label": "produces update product", "style": "primary" },
+    { "id": "r7", "from": "b6", "to": "e1", "label": "feeds dashboard", "style": "primary" },
+    { "id": "r8", "from": "e2", "to": "b4", "label": "creates tasking", "style": "primary" },
+    { "id": "r9", "from": "e2", "to": "f1", "label": "captures observations", "style": "primary" },
+    { "id": "r10", "from": "f1", "to": "f2", "label": "tag issues", "style": "feedback" },
+    { "id": "r11", "from": "f2", "to": "f3", "label": "surface patterns", "style": "feedback" },
+    { "id": "r12", "from": "f3", "to": "f4", "label": "set redesign requirements", "style": "feedback" },
+    { "id": "r13", "from": "f4", "to": "a2", "label": "configure next event", "style": "feedback" },
+    { "id": "r14", "from": "g5", "to": "anchor-backbone", "label": "evolve enterprise backbone", "style": "governance" },
+    { "id": "r15", "from": "g4", "to": "anchor-workflow-apps", "label": "optimize battle rhythm apps", "style": "governance" },
+    { "id": "r16", "from": "g6", "to": "anchor-next-event", "label": "prepare next-event checklist", "style": "governance" },
+    { "id": "r17", "from": "b3", "to": "d2", "label": "staff sections synchronize", "style": "support" },
+    { "id": "r18", "from": "c1", "to": "d2", "label": "analysis informs working group", "style": "support" },
+    { "id": "r19", "from": "b4", "to": "d1", "label": "task rollover", "style": "support" },
+    { "id": "r20", "from": "d3", "to": "e1", "label": "briefs decision picture", "style": "support" },
+    { "id": "r21", "from": "e1", "to": "e2", "label": "decision capture", "style": "primary" },
+    { "id": "r22", "from": "b7", "to": "b8", "label": "convert issues to corrective action", "style": "support" },
+    { "id": "r23", "from": "b8", "to": "f4", "label": "carry forward redesign work", "style": "feedback" },
+    { "id": "r24", "from": "c3", "to": "c2", "label": "pipeline shapes translation", "style": "support" }
+  ],
+  "palantirMappingHints": {
+    "groupBy": "laneId",
+    "containerObjects": "lanes",
+    "supportObjects": "anchors",
+    "cardObjects": "nodes",
+    "connectorObjects": "relationships",
+    "xField": "placement.column",
+    "yField": "placement.row",
+    "widthField": "placement.span",
+    "labelField": "title",
+    "descriptionField": "summary",
+    "detailsField": "details",
+    "edgeSourceField": "from",
+    "edgeTargetField": "to"
+  }
+}
